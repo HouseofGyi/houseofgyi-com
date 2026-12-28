@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09182c">
+  <link rel="canonical" href="https://houseofgyi.com/">
+  <meta name="description" content="House of Gyi is a Fort Worth open-source intelligence practice. Explore a vendor review, follow the supporting records and learn how TRACE works.">
+  <title>House of Gyi | OSINT &amp; Cyber Investigations</title>
+  <link rel="icon" type="image/svg+xml" href="assets/network.svg">
+  <link rel="preload" as="font" href="assets/dm-700.ttf" type="font/ttf" crossorigin>
+  <link rel="preload" as="font" href="assets/dm-400.ttf" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script src="cases.js" defer></script>
+  <script src="graph.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
+    <defs>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-contact" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.2 6.1 7.7 6a1.8 1.8 0 0 0 2.2 0l7.7-6"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/><rect x="4" y="10" width="16" height="12" rx="2.5"/></symbol>
+      <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M1 12h5.5l3.4-9 4.4 18 3.4-9H23"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+      <symbol id="i-company" viewBox="0 0 32 32"><path d="M2 29h28M5 29V5l14-2v26m0-19 8 2v17M10 10v.4m4-1v.4M10 15v.4m4-1v.4M10 20v.4m4-1v.4M23 16v.4m0 4v.4M10 29v-4h4v4"/></symbol>
+      <symbol id="i-person" viewBox="0 0 32 32"><circle cx="16" cy="10" r="6"/><path d="M5 28v-2c0-5 4-8 11-8s11 3 11 8v2z"/></symbol>
+      <symbol id="i-file" viewBox="0 0 32 32"><path d="M7 3h11l7 7v19H7zM18 3v8h7M12 17h8m-8 5h5"/></symbol>
+      <symbol id="i-registry" viewBox="0 0 32 32"><path d="M3 10 16 3l13 7v2H3zM5 25h22M3 29h26M7 16v5m6-5v5m6-5v5m6-5v5"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 32 32"><path d="M27 13c0 8-11 17-11 17S5 21 5 13a11 11 0 0 1 22 0Z"/><circle cx="16" cy="13" r="4"/></symbol>
+      <symbol id="i-warehouse" viewBox="0 0 32 32"><path d="M3 28V11l13-7 13 7v17H3Zm6 0V14h14v14M9 19h14M9 23.5h14"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/></symbol>
+      <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6m0 8h3V9H3v8h3m0-3h12v7H6zm12-2.5h.2"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m3.5 12 5.8 5.8L21 6"/></symbol>
+      <symbol id="i-investigate" viewBox="0 0 56 56">
+        <path d="M24 48H9V7h23l9 9v8M31 7v11h10M16 23h9M16 16h7M16 30h6"/>
+        <circle cx="34" cy="35" r="11.5"/><path d="m42.5 43.5 7 7"/>
+        <path class="accent" d="m29.5 35 3.2 3.2 6.2-6.2"/>
+      </symbol>
+      <symbol id="i-fingerprint" viewBox="0 0 56 56">
+        <path d="M13 11c8-7 22-7 30 0M6 27c0-6 5-10 9-13m6-2c10-4 26 0 29 16M7 37c3-6 2-13 7-17 8-8 20-7 27 1 6 7 2 13 8 17M10 43c8-12 2-22 17-23 14-1 12 14 16 20m-27 6c3-5 5-10 5-15M26 50c5-4 6-10 6-15m5 12-2-5M45 46l-4-4"/>
+        <path class="accent" d="M21 39c4-6 0-13 7-13 6 0 7 10 9 13M27 32c0 8-2 12-6 16"/>
+      </symbol>
+      <symbol id="i-privacy" viewBox="0 0 56 56">
+        <path d="M28 5 48 13v12c0 12-9 21-20 26C17 46 8 37 8 25V13L28 5Z"/>
+        <circle cx="28" cy="23" r="6"/><path class="accent" d="M17.5 37.5C19 32.5 23 31 28 31s9 1.5 10.5 6.5"/>
+      </symbol>
+      <symbol id="i-geo" viewBox="0 0 56 56">
+        <circle cx="28" cy="28" r="21"/><path d="M8 22h25M8 34h24M28 7c-9 7-13 28 0 42m0-42c3.5 3 6 7 7 11M28 49l3-5"/>
+        <path class="accent" d="M50 30c0 6-9 15-9 15s-9-9-9-15a9 9 0 1 1 18 0Z"/><circle class="accent" cx="41" cy="30" r="3"/>
+      </symbol>
+      <symbol id="i-radar" viewBox="0 0 56 56">
+        <path d="M49 28A21 21 0 1 1 35 8M42 28A14 14 0 1 1 28 14M35 28a7 7 0 1 1-7-7"/>
+        <path class="accent" d="M28 28 48 8M46 18a20 20 0 0 1 3 4"/><circle class="accent" cx="28" cy="28" r="2" fill="currentColor"/>
+      </symbol>
+    </defs>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-in">
+      <a class="brand" href="#top" aria-label="House of Gyi home">
+        <span class="crest"><img src="assets/falcon.png" alt="" width="1254" height="1254"></span>
+        <span class="wordmark">House of Gyi<small>OSINT Data Solutions</small></span>
+      </a>
+      <button class="menu-toggle icon-btn" type="button" aria-label="Open menu" aria-controls="navigation" aria-expanded="false"><svg class="ico"><use href="#i-menu"/></svg></button>
+      <nav id="navigation" aria-label="Main">
+        <div class="services-menu">
+          <button type="button" class="nav-link" id="services-toggle" aria-controls="menu-list" aria-expanded="false">Services <svg class="ico"><use href="#i-chevron"/></svg></button>
+          <div id="menu-list" hidden>
+            <a href="#services">All services</a>
+            <button data-service="0">Due diligence</button>
+            <button data-service="1">Digital forensics &amp; incident response</button>
+            <button data-service="2">Personal data protection</button>
+            <button data-service="3">Geospatial intelligence</button>
+            <button data-service="4">Threat &amp; exposure assessments</button>
+          </div>
+        </div>
+        <a class="nav-link" href="#method">Our Approach</a>
+        <a class="nav-link" href="#library">Case Library</a>
+        <a class="nav-link" href="#about">About Us</a>
+        <button class="btn navy contact-nav" data-consult><svg class="ico"><use href="#i-contact"/></svg>Contact Us</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="headline">
+      <canvas id="field" aria-hidden="true"></canvas>
+      <div class="wrap hero-in">
+        <div class="hero-copy">
+          <p class="kicker">OSINT &amp; Cyber Investigations</p>
+          <h1 id="headline">Trace the links.<br><em>Verify the facts.</em></h1>
+          <p class="lead">House of Gyi is an open-source intelligence practice based in Fort Worth, Texas. We help organizations vet partners, examine digital evidence, and assess risk.</p>
+          <div class="actions">
+            <button class="btn gold" data-consult>Request a Confidential Consultation</button>
+            <button class="btn ghost" data-telemetry><svg class="ico"><use href="#i-pulse"/></svg>View Live Civic Telemetry</button>
+          </div>
+        </div>
+        <figure class="network">
+          <div class="graph" id="hero-graph" role="group" aria-label="Interactive fictional vendor case. Select a record to examine the evidence."></div>
+          <figcaption>
+            <button class="graph-link" data-node="0"><svg class="ico"><use href="#i-expand"/></svg>Explore sample case</button>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="services wrap" id="services" aria-labelledby="services-title">
+      <h2 class="rule-title" id="services-title">Core Services</h2>
+      <div class="service-list">
+        <button class="service" data-service="0">
+          <svg class="ico"><use href="#i-investigate"/></svg>
+          <span>Open Source <br>Due Diligence</span>
+          <span class="summary">Verify a business or supplier before signing a contract.</span>
+        </button>
+        <button class="service" data-service="1">
+          <svg class="ico"><use href="#i-fingerprint"/></svg>
+          <span>Digital Forensics &amp; <br>Incident Response</span>
+          <span class="summary">Reconstruct a timeline and clarify who can act.</span>
+        </button>
+        <button class="service" data-service="2">
+          <svg class="ico"><use href="#i-privacy"/></svg>
+          <span>Personal Data <br>Protection</span>
+          <span class="summary">Correct public listings and track data broker opt-outs.</span>
+        </button>
+        <button class="service" data-service="3">
+          <svg class="ico"><use href="#i-geo"/></svg>
+          <span>Geospatial <br>Intelligence</span>
+          <span class="summary">Connect public records to places and local conditions.</span>
+        </button>
+        <button class="service" data-service="4">
+          <svg class="ico"><use href="#i-radar"/></svg>
+          <span>Threat &amp; Exposure <br>Assessments</span>
+          <span class="summary">Identify public information that could put a team at risk.</span>
+        </button>
+      </div>
+    </section>
+    <section class="method" id="method" aria-labelledby="method-heading">
+      <div class="wrap split">
+        <div class="editorial">
+          <p class="kicker">Our approach</p>
+          <h2 id="method-heading">Every finding has a source.</h2>
+          <p>We use TRACE, short for Transparent Risk Assessment &amp; Case Evidence, to show how each record supports a conclusion and where the evidence runs out.</p>
+          <p>Our open-source intelligence comes strictly from lawful, publicly available sources. We reject unauthorized access, pretexting, and illegal surveillance. Forensic work involving private records requires explicit permission and a defined scope.</p>
+          <button class="btn navy" data-node="0">Explore the vendor case</button>
+        </div>
+        <article class="evidence">
+          <div class="bar"><strong>Vendor Risk Snapshot</strong><span>Fictional case</span></div>
+          <h3>Does the bidder operate a local warehouse?</h3>
+          <dl>
+            <dt>Verified</dt><dd>The bid and the company register list the same entity number and mailing address.</dd>
+            <dt>Unresolved</dt><dd>The address belongs to a registered agent. The records leave the warehouse location open.</dd>
+            <dt>Next step</dt><dd>Request a dated lease or permit and a staffing record with personal details removed.</dd>
+          </dl>
+          <button class="link" data-brief="0"><svg class="ico"><use href="#i-file"/></svg>Read the supporting records</button>
+        </article>
+      </div>
+    </section>
+    <section class="library wrap" id="library" aria-labelledby="library-heading">
+      <div class="library-head">
+        <div><p class="kicker">Case library</p><h2 id="library-heading">Inside a sample brief</h2></div>
+        <button class="btn outline" data-catalog><svg class="ico"><use href="#i-search"/></svg>Browse all briefs</button>
+      </div>
+      <p class="subhead">Explore the source records, findings, and next steps in six fictional cases.</p>
+      <div class="features">
+        <button class="case" data-brief="4"><span class="thumb freight"></span><span class="case-type">Timeline review</span><strong>Two timestamps on a freight shipment</strong><span class="link">Read brief</span></button>
+        <button class="case" data-brief="1"><span class="thumb forensics"></span><span class="case-type">Digital forensics</span><strong>A price change after approval</strong><span class="link">Read brief</span></button>
+        <button class="case" data-brief="2"><span class="thumb response"></span><span class="case-type">Incident readiness</span><strong>A supplier outage exercise</strong><span class="link">Read brief</span></button>
+      </div>
+    </section>
+    <section class="about" id="about" aria-labelledby="about-heading">
+      <img alt="" class="orbit" src="assets/orbit.webp" fetchpriority="low" width="1923" height="818">
+      <div class="wrap">
+        <div class="editorial">
+          <p class="kicker">Fort Worth, Texas</p>
+          <h2 id="about-heading">About House of Gyi</h2>
+          <p>House of Gyi Open Source Intelligence Data Solutions is an independent practice in development. Our first pilot focuses on a familiar purchasing question. Which of a supplier’s claims can a buyer verify before awarding a contract?</p>
+          <button class="btn gold" data-consult>Request a Confidential Consultation</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <div><strong>House of Gyi</strong><p>Founded by two. Sustained by many. Governed by integrity.</p></div>
+    <nav aria-label="Footer"><button data-telemetry>Civic telemetry</button><button data-privacy>Privacy</button><button data-consult>Contact</button></nav>
+  </footer>
+  <dialog id="panel" aria-labelledby="panel-title">
+    <div class="panel-head"><span class="panel-tag" id="panel-tag"></span><button type="button" aria-label="Close dialog" class="icon-btn" id="close"><svg class="ico"><use href="#i-close"/></svg></button></div>
+    <div id="panel-body"></div>
+  </dialog>
+</body>
+</html>
